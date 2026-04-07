@@ -1,0 +1,51 @@
+syntax = "proto3";
+package kv;
+option java_package = "com.example.kv.proto";
+option java_outer_classname = "KvProto";
+option java_multiple_files = true;
+service KvService {
+  rpc Put(PutRequest) returns (PutResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc Range(RangeRequest) returns (stream RangeEntry);
+  rpc Count(CountRequest) returns (CountResponse);
+}
+
+message PutRequest {
+  string key = 1;
+  bytes value = 2;
+  bool value_is_null = 3;
+}
+
+message PutResponse {}
+
+message GetRequest {
+  string key = 1;
+}
+
+message GetResponse {
+  bool found = 1;
+  bytes value = 2;
+  bool value_is_null = 3;
+}
+
+message DeleteRequest {
+  string key = 1;
+}
+
+message DeleteResponse {}
+
+message RangeRequest {
+  string key_since = 1;
+  string key_to = 2;
+}
+
+message RangeEntry {
+  string key = 1;
+  bytes value = 2;
+  bool value_is_null = 3;
+}
+message CountRequest {}
+message CountResponse {
+  int64 count = 1;
+}
